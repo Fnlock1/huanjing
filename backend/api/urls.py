@@ -1,0 +1,141 @@
+# coding:utf-8
+"""
+API 路由配置
+"""
+from django.urls import path
+from . import users_v, crud_views, views
+
+urlpatterns = [
+    # 文件上传
+    path('file/upload', views.file_upload),
+    # 用户相关路由
+    path('users/register', users_v.users_register),
+    path('users/login', users_v.users_login),
+    path('users/logout', users_v.users_logout),
+    path('users/session', users_v.users_session),
+    path('users/page', users_v.users_page),
+    path('users/save', users_v.users_save),
+    path('users/info/<id_>', users_v.users_info),
+    path('users/update', users_v.users_update),
+    path('users/delete', users_v.users_delete),
+    
+    # 通用CRUD路由 - yonghu
+    path('yonghu/register', lambda r: crud_views.register(r, 'yonghu')),
+    path('yonghu/login', lambda r: crud_views.login(r, 'yonghu')),
+    path('yonghu/logout', lambda r: crud_views.logout(r, 'yonghu')),
+    path('yonghu/resetPass', lambda r: crud_views.reset_pass(r, 'yonghu')),
+    path('yonghu/session', lambda r: crud_views.session(r, 'yonghu')),
+    path('yonghu/page', lambda r: crud_views.page(r, 'yonghu')),
+    path('yonghu/list', lambda r: crud_views.list_view(r, 'yonghu')),
+    path('yonghu/save', lambda r: crud_views.save(r, 'yonghu')),
+    path('yonghu/add', lambda r: crud_views.save(r, 'yonghu')),
+    path('yonghu/info/<id_>', lambda r, id_: crud_views.info(r, 'yonghu', id_)),
+    path('yonghu/detail/<id_>', lambda r, id_: crud_views.info(r, 'yonghu', id_)),
+    path('yonghu/update', lambda r: crud_views.update(r, 'yonghu')),
+    path('yonghu/delete', lambda r: crud_views.delete(r, 'yonghu')),
+    
+    # 通用CRUD路由 - qihoushuju
+    path('qihoushuju/register', lambda r: crud_views.register(r, 'qihoushuju')),
+    path('qihoushuju/login', lambda r: crud_views.login(r, 'qihoushuju')),
+    path('qihoushuju/logout', lambda r: crud_views.logout(r, 'qihoushuju')),
+    path('qihoushuju/resetPass', lambda r: crud_views.reset_pass(r, 'qihoushuju')),
+    path('qihoushuju/session', lambda r: crud_views.session(r, 'qihoushuju')),
+    path('qihoushuju/page', lambda r: crud_views.page(r, 'qihoushuju')),
+    path('qihoushuju/list', lambda r: crud_views.list_view(r, 'qihoushuju')),
+    path('qihoushuju/save', lambda r: crud_views.save(r, 'qihoushuju')),
+    path('qihoushuju/add', lambda r: crud_views.save(r, 'qihoushuju')),
+    path('qihoushuju/info/<id_>', lambda r, id_: crud_views.info(r, 'qihoushuju', id_)),
+    path('qihoushuju/detail/<id_>', lambda r, id_: crud_views.info(r, 'qihoushuju', id_)),
+    path('qihoushuju/update', lambda r: crud_views.update(r, 'qihoushuju')),
+    path('qihoushuju/delete', lambda r: crud_views.delete(r, 'qihoushuju')),
+    
+    # 通用CRUD路由 - newstype
+    path('newstype/register', lambda r: crud_views.register(r, 'newstype')),
+    path('newstype/login', lambda r: crud_views.login(r, 'newstype')),
+    path('newstype/logout', lambda r: crud_views.logout(r, 'newstype')),
+    path('newstype/resetPass', lambda r: crud_views.reset_pass(r, 'newstype')),
+    path('newstype/session', lambda r: crud_views.session(r, 'newstype')),
+    path('newstype/page', lambda r: crud_views.page(r, 'newstype')),
+    path('newstype/list', lambda r: crud_views.list_view(r, 'newstype')),
+    path('newstype/save', lambda r: crud_views.save(r, 'newstype')),
+    path('newstype/add', lambda r: crud_views.save(r, 'newstype')),
+    path('newstype/info/<id_>', lambda r, id_: crud_views.info(r, 'newstype', id_)),
+    path('newstype/detail/<id_>', lambda r, id_: crud_views.info(r, 'newstype', id_)),
+    path('newstype/update', lambda r: crud_views.update(r, 'newstype')),
+    path('newstype/delete', lambda r: crud_views.delete(r, 'newstype')),
+    
+    # 通用CRUD路由 - news
+    path('news/register', lambda r: crud_views.register(r, 'news')),
+    path('news/login', lambda r: crud_views.login(r, 'news')),
+    path('news/logout', lambda r: crud_views.logout(r, 'news')),
+    path('news/resetPass', lambda r: crud_views.reset_pass(r, 'news')),
+    path('news/session', lambda r: crud_views.session(r, 'news')),
+    path('news/page', lambda r: crud_views.page(r, 'news')),
+    path('news/list', lambda r: crud_views.list_view(r, 'news')),
+    path('news/save', lambda r: crud_views.save(r, 'news')),
+    path('news/add', lambda r: crud_views.save(r, 'news')),
+    path('news/info/<id_>', lambda r, id_: crud_views.info(r, 'news', id_)),
+    path('news/detail/<id_>', lambda r, id_: crud_views.info(r, 'news', id_)),
+    path('news/update', lambda r: crud_views.update(r, 'news')),
+    path('news/delete', lambda r: crud_views.delete(r, 'news')),
+    
+    # 通用CRUD路由 - storeup
+    path('storeup/register', lambda r: crud_views.register(r, 'storeup')),
+    path('storeup/login', lambda r: crud_views.login(r, 'storeup')),
+    path('storeup/logout', lambda r: crud_views.logout(r, 'storeup')),
+    path('storeup/resetPass', lambda r: crud_views.reset_pass(r, 'storeup')),
+    path('storeup/session', lambda r: crud_views.session(r, 'storeup')),
+    path('storeup/page', lambda r: crud_views.page(r, 'storeup')),
+    path('storeup/list', lambda r: crud_views.list_view(r, 'storeup')),
+    path('storeup/save', lambda r: crud_views.save(r, 'storeup')),
+    path('storeup/add', lambda r: crud_views.save(r, 'storeup')),
+    path('storeup/info/<id_>', lambda r, id_: crud_views.info(r, 'storeup', id_)),
+    path('storeup/detail/<id_>', lambda r, id_: crud_views.info(r, 'storeup', id_)),
+    path('storeup/update', lambda r: crud_views.update(r, 'storeup')),
+    path('storeup/delete', lambda r: crud_views.delete(r, 'storeup')),
+    
+    # 通用CRUD路由 - config
+    path('config/register', lambda r: crud_views.register(r, 'config')),
+    path('config/login', lambda r: crud_views.login(r, 'config')),
+    path('config/logout', lambda r: crud_views.logout(r, 'config')),
+    path('config/resetPass', lambda r: crud_views.reset_pass(r, 'config')),
+    path('config/session', lambda r: crud_views.session(r, 'config')),
+    path('config/page', lambda r: crud_views.page(r, 'config')),
+    path('config/list', lambda r: crud_views.list_view(r, 'config')),
+    path('config/save', lambda r: crud_views.save(r, 'config')),
+    path('config/add', lambda r: crud_views.save(r, 'config')),
+    path('config/info/<id_>', lambda r, id_: crud_views.info(r, 'config', id_)),
+    path('config/detail/<id_>', lambda r, id_: crud_views.info(r, 'config', id_)),
+    path('config/update', lambda r: crud_views.update(r, 'config')),
+    path('config/delete', lambda r: crud_views.delete(r, 'config')),
+    
+    # 土壤信息路由
+    path('soil/register', lambda r: crud_views.register(r, 'soil')),
+    path('soil/login', lambda r: crud_views.login(r, 'soil')),
+    path('soil/logout', lambda r: crud_views.logout(r, 'soil')),
+    path('soil/resetPass', lambda r: crud_views.reset_pass(r, 'soil')),
+    path('soil/session', lambda r: crud_views.session(r, 'soil')),
+    path('soil/page', lambda r: crud_views.page(r, 'soil')),
+    path('soil/list', lambda r: crud_views.list_view(r, 'soil')),
+    path('soil/save', lambda r: crud_views.save(r, 'soil')),
+    path('soil/add', lambda r: crud_views.save(r, 'soil')),
+    path('soil/info/<id_>', lambda r, id_: crud_views.info(r, 'soil', id_)),
+    path('soil/detail/<id_>', lambda r, id_: crud_views.info(r, 'soil', id_)),
+    path('soil/update', lambda r: crud_views.update(r, 'soil')),
+    path('soil/delete', lambda r: crud_views.delete(r, 'soil')),
+    
+    # 种子信息路由
+    path('seed/register', lambda r: crud_views.register(r, 'seed')),
+    path('seed/login', lambda r: crud_views.login(r, 'seed')),
+    path('seed/logout', lambda r: crud_views.logout(r, 'seed')),
+    path('seed/resetPass', lambda r: crud_views.reset_pass(r, 'seed')),
+    path('seed/session', lambda r: crud_views.session(r, 'seed')),
+    path('seed/page', lambda r: crud_views.page(r, 'seed')),
+    path('seed/list', lambda r: crud_views.list_view(r, 'seed')),
+    path('seed/save', lambda r: crud_views.save(r, 'seed')),
+    path('seed/add', lambda r: crud_views.save(r, 'seed')),
+    path('seed/info/<id_>', lambda r, id_: crud_views.info(r, 'seed', id_)),
+    path('seed/detail/<id_>', lambda r, id_: crud_views.info(r, 'seed', id_)),
+    path('seed/update', lambda r: crud_views.update(r, 'seed')),
+    path('seed/delete', lambda r: crud_views.delete(r, 'seed')),
+]
